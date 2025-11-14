@@ -1,0 +1,264 @@
+# inside the project folder
+git init
+git add .
+git commit -m "Initial Discipline site — starter with production assets"
+git branch -M main
+git remote add origin https://github.com/<USERNAME>/<REPO>.git
+git push -u origin main
+// Simple interactive bits: mobile nav toggle, year, and newsletter mock
+document.addEventListener('DOMContentLoaded', function () {
+  const nav = document.getElementById('nav');
+  const toggle = document.getElementById('navToggle');
+  toggle.addEventListener('click', function () {
+    const expanded = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!expanded));
+    if (nav.style.display === 'block') {
+      nav.style.display = '';
+    } else {
+      nav.style.display = 'block';
+    }
+  });
+
+  // Fill copyright year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Newsletter form: prevent real submit (placeholder)
+  const form = document.getElementById('newsletterForm');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const email = form.querySelector('input[type="email"]').value;
+    if (!email || !email.includes('@')) {
+      alert('Please enter a valid email.');
+      return;
+    }
+    // replace this with AJAX call or integration with your provider
+    alert('Thanks! ' + email + ' has been added to the list (demo).');
+    form.reset();
+  });
+});:root{
+  /* Pastel palette — tweak as you like */
+  --bg: #f8fbff;
+  --card: #ffffff;
+  --accent-1: #b3d7ff; /* pale sky blue */
+  --accent-2: #cbd7ff; /* pale lavender */
+  --accent-3: #ffd6e7; /* pale pink */
+  --text: #1f2b3a;
+  --muted: #6b7280;
+  --radius: 12px;
+  --max-width: 1100px;
+  --shadow: 0 6px 18px rgba(31,43,58,0.06);
+  --gap: 20px;
+  --brand-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--brand-font);
+  background:linear-gradient(180deg,var(--bg),#fbfdff);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+}
+
+.container{
+  width:calc(100% - 32px);
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:48px 16px;
+}
+
+/* Header */
+.site-header{
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(6px);
+  background:rgba(255,255,255,0.55);
+  border-bottom:1px solid rgba(31,43,58,0.03);
+  z-index:50;
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 0;}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text);font-weight:600}
+.brand svg{border-radius:6px}
+.nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+.nav a{color:var(--text);text-decoration:none;font-weight:500}
+.nav-toggle{display:none;background:none;border:0;font-size:20px}
+
+/* Hero */
+.hero{padding:64px 0;background:linear-gradient(135deg,var(--accent-1),var(--accent-2));border-radius:16px;margin:24px 0;overflow:hidden}
+.hero-inner{display:grid;grid-template-columns:1fr 380px;gap:var(--gap);align-items:center}
+.hero-copy h1{margin:0;font-size:40px;letter-spacing:0.4px}
+.slogan{font-size:18px;margin:8px 0 16px;color:rgba(31,43,58,0.95)}
+.lead{color:var(--muted);margin-bottom:18px}
+.hero-cta .btn{margin-right:10px}
+.hero-art .mockup{height:260px;border-radius:14px;background:linear-gradient(180deg,var(--card),#f8f9ff);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);color:var(--muted);font-weight:600}
+
+/* Sections */
+h2{margin:0 0 12px;font-size:22px}
+.about .features{display:flex;gap:20px;margin-top:18px;flex-wrap:wrap}
+.features li{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);min-width:180px;list-style:none}
+.muted{color:var(--muted)}
+
+/* Product grid */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:20px}
+.product-card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.product-image{height:160px;border-radius:8px;background:linear-gradient(180deg,var(--accent-3),#fff);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted);margin-bottom:12px}
+.product-body h3{margin:0 0 8px;font-size:16px}
+.price{color:var(--muted);margin-bottom:10px}
+
+/* Contact */
+.contact-inner{display:grid;grid-template-columns:1fr 300px;gap:20px;align-items:start}
+.form-inline{display:flex;gap:8px}
+.form-inline input{padding:12px;border-radius:10px;border:1px solid rgba(31,43,58,0.08);min-width:0;flex:1}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--text);color:white}
+.btn.ghost{background:transparent;border:1px solid rgba(31,43,58,0.06);color:var(--text)}
+.btn.small{padding:8px 12px}
+
+/* Footer */
+.site-footer{padding:28px 0;text-align:center;color:var(--muted);font-size:14px}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .contact-inner{grid-template-columns:1fr}
+  .nav{display:none}
+  .nav-toggle{display:block}
+  .hero-art .mockup{height:200px}
+}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Discipline — Master your mind</title>
+  <meta name="description" content="Discipline — Master your mind, master your discipline. Minimal, mindful apparel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <!-- Simple SVG logo placeholder -->
+        <svg width="36" height="36" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="var(--accent-1)"/>
+          <path d="M7 16 L12 8 L17 16" stroke="white" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Discipline</span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <button id="navToggle" class="nav-toggle" aria-expanded="false" aria-controls="nav">
+        <span class="sr-only">Toggle navigation</span>
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1>Discipline</h1>
+          <p class="slogan">Master your mind, <strong>master your discipline</strong></p>
+          <p class="lead">Minimal, mindful apparel created to help you build daily habits and look good doing it.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#shop">Shop the essentials</a>
+            <a class="btn ghost" href="#about">Learn more</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <!-- Replace this placeholder with your product imagery -->
+          <div class="mockup">PRODUCT MOCKUP</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="container about">
+      <h2>About Discipline</h2>
+      <p>Born from the idea that consistency beats intensity. We create simple, durable pieces that help you show up every day.</p>
+      <ul class="features">
+        <li><strong>Quality</strong><span>Premium fabrics, built to last</span></li>
+        <li><strong>Design</strong><span>Minimal silhouettes for everyday</span></li>
+        <li><strong>Mindset</strong><span>Reminders to stay consistent</span></li>
+      </ul>
+    </section>
+
+    <section id="shop" class="container shop">
+      <h2>Shop</h2>
+      <p class="muted">Click any product to edit details — images are placeholders.</p>
+      <div class="product-grid">
+        <!-- Example product card (copy to add more) -->
+        <article class="product-card">
+          <div class="product-image" aria-hidden="true">IMG</div>
+          <div class="product-body">
+            <h3>Essential Tee — Pastel</h3>
+            <p class="price">£28</p>
+            <a class="btn small" href="#">View</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" aria-hidden="true">IMG</div>
+          <div class="product-body">
+            <h3>Daily Hoodie — Neutral</h3>
+            <p class="price">£48</p>
+            <a class="btn small" href="#">View</a>
+          </div>
+        </article>
+
+        <article class="product-card">
+          <div class="product-image" aria-hidden="true">IMG</div>
+          <div class="product-body">
+            <h3>Focus Jogger</h3>
+            <p class="price">£42</p>
+            <a class="btn small" href="#">View</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="contact" class="container contact">
+      <div class="contact-inner">
+        <div>
+          <h2>Get updates</h2>
+          <p>Join our newsletter for drops, restocks and mindset tips.</p>
+          <form id="newsletterForm" class="form-inline">
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" type="email" name="email" placeholder="you@domain.com" required>
+            <button class="btn primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="contact-details">
+          <h3>Contact</h3>
+          <p>Email: <a href="mailto:hello@discipline.example">hello@discipline.example</a></p>
+          <p>Instagram: <a href="#" rel="noopener">@discipline</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Discipline — Master your mind.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
